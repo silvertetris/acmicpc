@@ -19,19 +19,22 @@ void solve() {
     */
     int ans = 3000;
     for(int i=1; i<=m; i++) {
-        string diff = s.substr(0, i);
         int temp = 0;
-        for(int j=0; j<s.size(); j+=i) {//s에서 i(주기) 만큼 건너뛰어서 diff랑 비교
-            for(int k=0; k<m; k++) {
-                if(j+k>s.size()) {
-                    break;
-                }
-                if(s[j+k]!=diff[k]) {
-                    temp++;
-                }   
+        for(int j=0; j<i; j++) {
+            int a=0;
+            int c=0;
+            int g=0;
+            int t=0;
+            for(int k=j; k<s.size(); k+=i) {
+                if(s[k] == 'A') a++;
+                else if(s[k] == 'C') c++;
+                else if(s[k] == 'G')g++;
+                else t++;
+
             }
+            temp+= max({a, c, g, t});
         }
-        ans = min(temp, ans);
+        ans = min(ans, (int)s.size()-temp);
     }
     cout<<ans<<"\n";
 }
