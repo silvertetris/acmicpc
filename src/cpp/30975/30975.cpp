@@ -29,7 +29,7 @@ int tsp(int cur, int visited) {
 void solve() {
     cin>>n>>m;
     memset(dp, -1, sizeof(dp));
-    memset(dist, INF, sizeof(dist));
+    fill(&dist[0][0], &dist[0][0] + 16*16, INF);
     p.assign(n+1, 0);
     for(int i=1; i<=n; i++) {
         int temp;
@@ -39,7 +39,7 @@ void solve() {
     for(int i=0; i<m; i++) {
         int u, v, w;
         cin>>u>>v>>w;
-        dist[u][v] = w;
+        dist[u][v] = min(dist[u][v], w);
     }
     int ans = tsp(n+1, 1);
     if(ans>=INF) {
